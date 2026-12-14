@@ -56,20 +56,24 @@ export default function Historia() {
           </motion.div>
         </div>
 
-        {/* collage de fotos */}
-        <div className="relative mx-auto mt-14 h-[min(118vw,560px)] w-[min(92vw,620px)]">
-          <motion.div className="absolute left-[6%] top-[4%] flex h-[92%] w-[30%] flex-col gap-[3%] bg-[#FBFAF6] papel p-[3%] pb-[9%] luz"
-            initial={{ opacity: 0, y: 40, rotate: -12 }} whileInView={{ opacity: 1, y: 0, rotate: -5 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }}>
-            {[1, 2, 3, 4].map((n) => <div key={n} className="foto-muestra flex-1"><span>Foto {n}</span></div>)}
+        {/* fotos grandes */}
+        <div className="relative mx-auto mt-14 w-[min(94vw,680px)]">
+          <div className="relative">
+          <motion.div className="relative bg-[#FBFAF6] papel p-[3%] pb-[10%] luz"
+            initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }}>
+            <div className="foto-muestra aspect-[4/5]"><span>Foto principal</span></div>
           </motion.div>
-          <motion.div className="absolute left-[36%] top-[6%] w-[58%] bg-[#FBFAF6] papel p-[2.2%] pb-[9%] luz"
-            initial={{ opacity: 0, y: 50, rotate: 12 }} whileInView={{ opacity: 1, y: 0, rotate: 4 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.15, type: 'spring', stiffness: 80, damping: 14 }}>
-            <div className="foto-muestra aspect-[4/3.3]"><span>Foto principal</span></div>
-          </motion.div>
-          <motion.img src={A.sello} alt="" className="absolute left-[60%] top-[64%] w-[13%]" style={{ filter: 'drop-shadow(0 6px 8px rgba(20,20,8,.4))' }}
-            initial={{ opacity: 0, scale: 1.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.5, type: 'spring', stiffness: 280, damping: 13 }} />
-          <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute bottom-[-8%] right-0 w-[31%] origin-[50%_90%] md:right-[-22%] md:w-[27%]" style={{ filter: 'drop-shadow(0 12px 14px rgba(40,30,15,.25))' }}
-            initial={{ opacity: 0, rotate: 20, y: 30 }} whileInView={{ opacity: 1, rotate: 6, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3, type: 'spring', stiffness: 60, damping: 11 }} />
+          <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute bottom-[-10%] right-[-5%] z-[2] w-[30%] origin-[50%_90%]" style={{ filter: 'drop-shadow(0 12px 14px rgba(40,30,15,.25))' }}
+            initial={{ opacity: 0, rotate: 14, y: 30 }} whileInView={{ opacity: 1, rotate: 4, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3, type: 'spring', stiffness: 60, damping: 11 }} />
+          </div>
+          <div className="mt-[9%] grid grid-cols-2 gap-[4%]">
+            {[1, 2, 3, 4].map((n) => (
+              <motion.div key={n} className="bg-[#FBFAF6] papel p-[5%] pb-[16%] luz"
+                initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.08 * n, type: 'spring', stiffness: 90, damping: 14 }}>
+                <div className="foto-muestra aspect-[4/5]"><span>Foto {n}</span></div>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
         {/* relato */}

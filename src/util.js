@@ -22,15 +22,15 @@ export const u = (n) => `calc(var(--u) * ${n})`;
 
 /* Calendario y mapas */
 const utc = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-const fin = ok ? new Date(FECHA.getTime() + 6 * 3600000) : FECHA;
+const fin = ok ? new Date(FECHA.getTime() + 10 * 3600000) : FECHA;
 const titulo = `Boda de ${CONFIG.novia} & ${CONFIG.novio}`;
+const lugarCal = CONFIG.ceremonia.direccion || CONFIG.lugarCorto || '';
 export const calGoogle = ok
-  ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${utc(FECHA)}/${utc(fin)}&location=${encodeURIComponent(CONFIG.ceremonia.direccion || '')}`
+  ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${utc(FECHA)}/${utc(fin)}&location=${encodeURIComponent(lugarCal)}`
   : '#';
-export const calIcs = 'data:text/calendar;charset=utf-8,' + encodeURIComponent([
-  'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mariana y Manuel//Boda//ES', 'BEGIN:VEVENT', 'UID:boda-mariana-manuel',
-  'DTSTAMP:' + utc(new Date()), 'DTSTART:' + (ok ? utc(FECHA) : ''), 'DTEND:' + (ok ? utc(fin) : ''),
-  'SUMMARY:' + titulo, 'LOCATION:' + (CONFIG.ceremonia.direccion || ''), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'));
+export const calOutlook = ok
+  ? `https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${encodeURIComponent(titulo)}&startdt=${encodeURIComponent(FECHA.toISOString())}&enddt=${encodeURIComponent(fin.toISOString())}&location=${encodeURIComponent(lugarCal)}`
+  : '#';
 export const mapa = (dir, app) => {
   const q = (dir || '').trim();
   if (!q) return '#';

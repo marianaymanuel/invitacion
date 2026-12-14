@@ -7,18 +7,30 @@ window.MM_CONFIG = {
   novio: 'Manuel',
 
   // Fecha y hora de la boda (con zona horaria; -06:00 = Costa Rica)
-  fecha: '2027-04-24T16:00:00-06:00',
+  fecha: '2027-04-24T13:30:00-06:00',
 
   // WhatsApp que recibe las confirmaciones (con código de país, sin + ni espacios)
   whatsapp: '',
 
   // Fecha límite para confirmar (texto libre)
-  fechaLimite: '[fecha límite]',
+  fechaLimite: '20 de febrero de 2027',
 
-  // Lugares (la dirección activa los botones de Google Maps y Waze)
-  lugarCorto: '[Lugar] · [Ciudad]',
-  ceremonia: { nombre: '[Lugar de la ceremonia]', hora: '[Hora]', direccion: '' },
-  recepcion: { nombre: '[Lugar de la recepción]', hora: '[Hora]', direccion: '' },
+  // Lugares. googleMaps y waze: pega el enlace exacto (si los dejas vacíos se busca la dirección)
+  lugarCorto: 'Cartago',
+  ceremonia: {
+    nombre: 'Iglesia de Tejar',
+    hora: '1:30 p. m.',
+    direccion: 'Basílica Inmaculada Concepción, Tejar, El Guarco',
+    googleMaps: 'https://maps.app.goo.gl/hBGD9WZoHUmGSun3A',
+    waze: 'https://waze.com/ul/hd1u21bnh6',
+  },
+  recepcion: {
+    nombre: 'Hacienda Pinares',
+    hora: '5:00 p. m.',
+    direccion: 'La Carpintera, Tres Ríos',
+    googleMaps: 'https://maps.app.goo.gl/sFxmfkwAGV9A2vgbA',
+    waze: 'https://waze.com/ul/hd1u231cjt',
+  },
 
   // Canción (recomendado): un archivo de audio propio dentro de la carpeta public/.
   // Suena sin anuncios y arranca siempre al tocar el sello. Ej.: 'cancion.mp3'

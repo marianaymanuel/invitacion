@@ -225,7 +225,7 @@ function Mesa() {
     setTimeout(() => volar(clave, el, destino), reduceMovimiento() ? 0 : 260);
   };
   return (
-    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1800', '--u': 'calc(100cqw / 600)' }}>
+    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1480', '--u': 'calc(100cqw / 600)' }}>
       {/* ---- canción + detalles + fotos (collage) ---- */}
       <Disco progreso={p} />
       <Pieza x={34} y={254} w={430} h={323} rot={-5} z={0} capa={2} retraso={0.1} progreso={p}>
@@ -273,18 +273,6 @@ function Mesa() {
         <img src={A.ramoMorado} alt="" className="block size-full" style={{ filter: 'drop-shadow(0 10px 12px rgba(40,20,20,.28))' }} />
       </Pieza>
 
-      {/* ---- sorpresa ---- */}
-      <Pieza x={44} y={1520} w={236} h={236} rot={-4} z={11} capa={2} progreso={p} data-pieza>
-        <Tarjeta onTap={vuela('rev', 'revelar')} label="Abrir la sorpresa" rot={-4}>
-          <div className="absolute inset-0 rounded-[10px] papel-vino fibras" />
-          <div className="marco-foil absolute rounded-[6px]" style={{ inset: u(10) }} />
-          <div className="relative flex h-full flex-col items-center justify-center text-center text-[#F1E8DA]">
-            <p className="sc m-0 text-[calc(var(--u)*15)] text-oro-claro">Una sorpresa</p>
-            <p className="script m-0 mt-[calc(var(--u)*8)] text-[calc(var(--u)*38)]">Presiona<br />para revelar</p>
-            <p className="tocar m-0 mt-[calc(var(--u)*10)] text-[calc(var(--u)*16)] text-oro-claro">Toca aquí</p>
-          </div>
-        </Tarjeta>
-      </Pieza>
     </section>
   );
 }

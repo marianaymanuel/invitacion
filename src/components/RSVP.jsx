@@ -68,7 +68,7 @@ export default function RSVP() {
       <section className="px-3.5 pb-28 pt-7">
         <motion.div className="mb-16 text-center" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: SUAVE }}>
           <h1 className="script text-[clamp(56px,7vw,88px)]">Confirma tu asistencia</h1>
-          <p className="sc mt-3 text-[15px] text-vino">Por favor confirma <span className="whitespace-nowrap">antes del {CONFIG.fechaLimite}</span></p>
+          <p className="sc mt-3 text-[15px] text-vino">Por favor confirma a más tardar el <span className="whitespace-nowrap">{CONFIG.fechaLimite}</span></p>
         </motion.div>
 
         {/* la tarjeta sale del sobre y se sella */}
