@@ -28,9 +28,22 @@ const lugarCal = CONFIG.ceremonia.direccion || CONFIG.lugarCorto || '';
 export const calGoogle = ok
   ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${utc(FECHA)}/${utc(fin)}&location=${encodeURIComponent(lugarCal)}`
   : '#';
-export const calOutlook = ok
-  ? `https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=${encodeURIComponent(titulo)}&startdt=${encodeURIComponent(FECHA.toISOString())}&enddt=${encodeURIComponent(fin.toISOString())}&location=${encodeURIComponent(lugarCal)}`
+/* Android: abre el calendario del teléfono (Samsung, Google…) con el evento ya lleno */
+export const calAndroid = ok
+  ? 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event'
+    + `;l.beginTime=${FECHA.getTime()};l.endTime=${fin.getTime()}`
+    + `;S.title=${encodeURIComponent(titulo)};S.eventLocation=${encodeURIComponent(lugarCal)}`
+    + `;S.browser_fallback_url=${encodeURIComponent(calGoogle)};end`
   : '#';
+/* iPhone, iPad, Mac y compu: archivo de evento que abre el calendario del dispositivo */
+export const calArchivo = './boda.ics';
+export const tipoDispositivo = () => {
+  if (typeof navigator === 'undefined') return 'otro';
+  const ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) return 'android';
+  if (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  return 'otro';
+};
 export const mapa = (dir, app) => {
   const q = (dir || '').trim();
   if (!q) return '#';

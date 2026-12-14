@@ -65,6 +65,7 @@ export default function Sobre() {
     musica.poner(true);                                   // el toque en el sello enciende la canción
     if (reduceMovimiento()) { ir('inicio'); return; }
     const e = (s) => scope.current.querySelector(s);
+    scope.current.querySelectorAll('.cerrado [style*="drop-shadow"]').forEach((n) => { n.style.filter = 'none'; });
     // 1 · la vista se aleja y aparece el sobre completo sobre la mesa
     animate(e('.cerrado'), { scale: 0.45, opacity: 0 }, { duration: 1.05, ease: [0.6, 0, 0.3, 1] });
     animate(e('.apertura'), { opacity: 1 }, { duration: 0.6 });
@@ -73,8 +74,9 @@ export default function Sobre() {
     await animate(e('.p-sello'), { y: ['0%', '-40%', '160%'], x: ['0%', '0%', '45%'], rotate: [0, -6, 40], scale: [1, 1.12, 0.85], opacity: [1, 1, 0] },
       { duration: 0.8, times: [0, 0.3, 1], ease: 'easeInOut' });
     // 3 · la solapa se abre en 3D y muestra el forro
-    animate(e('.p-solapa'), { zIndex: 1 }, { delay: 0.45, duration: 0 });
-    await animate(e('.p-solapa'), { rotateX: 180 }, { type: 'spring', stiffness: 70, damping: 13 });
+    await animate(e('.p-solapa'), { scaleY: 0 }, { duration: 0.38, ease: [0.5, 0, 0.9, 0.6] });
+    e('.p-solapa').style.visibility = 'hidden';
+    await animate(e('.p-forro'), { scaleY: [0, -1] }, { duration: 0.6, ease: [0.15, 0.6, 0.3, 1] });
     // 4 · sale la invitación
     await animate(e('.p-carta'), { y: '-64%', rotate: -1.6 }, { duration: 0.9, ease: [0.3, 0.7, 0.2, 1] });
     // 5 · el sobre baja y la invitación queda al centro
@@ -94,7 +96,7 @@ export default function Sobre() {
   return (
     <motion.section ref={scope} className="fixed inset-0 z-40 overflow-hidden" exit={{ opacity: 0, transition: { duration: 0.4 } }} aria-label="Sobre de la invitación">
       {/* ---------- Sobre cerrado (pantalla completa) ---------- */}
-      <div className="cerrado absolute inset-0 papel-olivo">
+      <div className="cerrado absolute inset-0 papel-olivo" style={{ willChange: 'transform, opacity' }}>
         <div className="absolute left-1/2 top-1/2" style={{ width: g.W, height: g.H, transform: `translate(-50%,-50%) scale(${g.esc})` }}>
           <svg width={g.W} height={g.H} className="absolute left-0 top-0" aria-hidden="true">
             <path d={g.pliegues} stroke="#2A2818" strokeOpacity=".6" strokeWidth="2" fill="none" />
@@ -145,12 +147,13 @@ export default function Sobre() {
 
       {/* ---------- Apertura: el sobre sobre la mesa, se abre y sale la invitación ---------- */}
       <div className="apertura pointer-events-none absolute inset-0 flex items-center justify-center papel opacity-0">
-        <div className="sobre-p relative aspect-[1.45] w-[min(84vw,540px)] opacity-0 [container-type:inline-size]" style={{ perspective: 1600 }}>
+        <div className="sobre-p relative aspect-[1.45] w-[min(84vw,540px)] opacity-0 [container-type:inline-size]" style={{ willChange: 'transform, opacity' }}>
           <div className="p-baja absolute inset-0 forro" style={{ background: undefined }}>
             <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.18) 48%,transparent 80%)' }} />
           </div>
           {/* invitación */}
-          <div className="p-carta absolute left-[5%] right-[5%] top-[5%] z-[2] h-[90%] [container-type:inline-size]" style={{ filter: 'drop-shadow(0 9px 14px rgba(40,30,15,.3))' }}>
+          <div className="p-carta absolute left-[5%] right-[5%] top-[5%] z-[2] h-[90%] [container-type:inline-size]" style={{ transform: 'translateZ(0)' }}>
+            <div className="absolute inset-[1.5cqw]" style={{ boxShadow: '0 9px 16px rgba(40,30,15,.28)' }} />
             <div className="papel borde-mano absolute inset-0" style={{ clipPath: 'polygon(4cqw 0,calc(100% - 4cqw) 0,100% 4cqw,100% calc(100% - 4cqw),calc(100% - 4cqw) 100%,4cqw 100%,0 calc(100% - 4cqw),0 4cqw)' }} />
             <div className="marco-foil absolute inset-[2.6cqw]" />
             <div className="marco-foil absolute inset-[3.8cqw] opacity-50" />
@@ -164,21 +167,21 @@ export default function Sobre() {
             </div>
           </div>
           {/* bolsillo frontal */}
-          <div className="p-baja absolute inset-0 z-[3]">
-            <div className="absolute inset-0 papel-olivo brightness-[1.06]" style={{ clipPath: 'polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)' }} />
+          <div className="p-baja absolute inset-0 z-[3]" style={{ transform: 'translateZ(0)' }}>
+            <div className="absolute inset-0 papel-olivo" style={{ clipPath: 'polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)', boxShadow: 'inset 0 0 0 999px rgba(255,255,240,.04)' }} />
             <svg viewBox="0 0 145 100" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
               <path d="M0 0 L72.5 52 L145 0" stroke="#2A2818" strokeOpacity=".5" strokeWidth=".5" fill="none" vectorEffect="non-scaling-stroke" />
               <path d="M0 100 L60 48 M145 100 L85 48" stroke="#2A2818" strokeOpacity=".35" strokeWidth=".5" fill="none" vectorEffect="non-scaling-stroke" />
             </svg>
           </div>
-          {/* solapa con dos caras: olivo por fuera, forro por dentro */}
-          <div className="p-solapa p-baja absolute inset-x-0 top-0 z-[4] h-[58%] origin-top [transform-style:preserve-3d]">
-            <div className="absolute inset-0 papel-olivo brightness-[1.12] [backface-visibility:hidden]" style={{ clipPath: 'polygon(0 0,100% 0,50% 100%)' }} />
+          {/* solapa: por fuera olivo con encaje; al abrir se pliega y aparece el forro hacia arriba (sin 3D, funciona igual en iPhone) */}
+          <div className="p-forro p-baja absolute inset-x-0 top-0 z-[1] h-[58%] origin-top forro" style={{ clipPath: 'polygon(0 0,100% 0,50% 100%)', transform: 'scaleY(0)' }} />
+          <div className="p-solapa p-baja absolute inset-x-0 top-0 z-[4] h-[58%] origin-top">
+            <div className="absolute inset-0 papel-olivo" style={{ clipPath: 'polygon(0 0,100% 0,50% 100%)', boxShadow: 'inset 0 0 0 999px rgba(255,255,240,.07)' }} />
             {[{ left: 0, top: 0, a: 38.66 }, { left: '50%', top: '100%', a: -38.66 }].map((t, i) => (
-              <span key={i} className="absolute h-[6cqw] w-[64.03%] origin-top-left [backface-visibility:hidden]"
-                style={{ left: t.left, top: t.top, transform: `rotate(${t.a}deg)`, background: 'var(--img-tira) repeat-x', backgroundSize: 'auto 100%', filter: 'drop-shadow(0 2px 2px rgba(20,20,8,.3))' }} />
+              <span key={i} className="absolute h-[6cqw] w-[64.03%] origin-top-left"
+                style={{ left: t.left, top: t.top, transform: `rotate(${t.a}deg)`, background: 'var(--img-tira) repeat-x', backgroundSize: 'auto 100%' }} />
             ))}
-            <div className="absolute inset-0 forro [backface-visibility:hidden]" style={{ clipPath: 'polygon(0 100%,100% 100%,50% 0)', transform: 'rotateX(180deg)' }} />
           </div>
           <div className="p-sello p-baja absolute left-1/2 top-[58%] z-[5] w-[17%] -translate-x-1/2 -translate-y-[58%]">
             <img src={A.sello} alt="" className="block w-full" style={{ filter: 'drop-shadow(0 6px 8px rgba(20,20,8,.45))' }} />

@@ -2,11 +2,18 @@ import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useMM, useVuelo } from '../estado.jsx';
 import { A } from '../assets.js';
+import foto2015 from '../assets/historia-2015.webp';
+import foto2019 from '../assets/historia-2019.webp';
+import foto2026 from '../assets/historia-2026.webp';
 import { CONFIG } from '../config.js';
 import { SUAVE } from '../util.js';
 import { Pagina, Nav, Revela } from './comunes.jsx';
 
-const MOMENTOS = ['Nos conocimos', 'Primera cita', 'Dijimos sí'];
+const MOMENTOS = [
+  ['Nos conocimos', '2015', 'Colegio', foto2015, '50% 15%'],
+  ['Primera cita', '2019', 'Rosti', foto2019, '50% 28%'],
+  ['Dijimos sí', '2026', 'Utah', foto2026, '50% 40%'],
+];
 
 function LineaDeTiempo() {
   const ref = useRef(null);
@@ -16,7 +23,7 @@ function LineaDeTiempo() {
     <div ref={ref} className="relative mx-auto mt-16 w-full max-w-[640px] pl-[38px] text-left" aria-label="Nuestra historia en momentos">
       {/* la línea dorada se dibuja mientras bajas */}
       <motion.div className="foil absolute bottom-2.5 left-[13px] top-2.5 w-px origin-top" style={{ scaleY: alto }} />
-      {MOMENTOS.map((m, i) => (
+      {MOMENTOS.map(([m, anio, lugar, foto, pos], i) => (
         <motion.div key={m} className="relative flex items-center gap-5 py-3.5 [&+&]:mt-[18px]"
           initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.8, ease: SUAVE }}>
           <motion.span className="absolute left-[-31px] top-1/2 size-3 -translate-y-1/2 rounded-full bg-oro"
@@ -24,12 +31,14 @@ function LineaDeTiempo() {
             initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3, type: 'spring', stiffness: 320, damping: 12 }} />
           <motion.div className="w-[clamp(104px,30vw,150px)] flex-none bg-[#FBFAF6] p-[7px] pb-6 papel luz"
             initial={{ rotate: i % 2 ? 10 : -10 }} whileInView={{ rotate: i % 2 ? 3.5 : -4 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 90, damping: 12 }}>
-            <div className="foto-muestra aspect-square"><span>Foto {i + 1}</span></div>
+            {foto
+              ? <img src={foto} alt={`${m}, ${anio}`} loading="lazy" className="block aspect-square w-full object-cover" style={{ objectPosition: pos }} />
+              : <div className="foto-muestra aspect-square"><span>Foto {i + 1}</span></div>}
           </motion.div>
           <div>
             <p className="sc m-0 text-[13px] text-vino">{m}</p>
-            <p className="script m-0 mt-1 text-[clamp(34px,8vw,44px)] leading-[1.05]">[Año]</p>
-            <p className="m-0 mt-1 text-[18px] italic text-tinta-suave">[Lugar]</p>
+            <p className="script m-0 mt-1 text-[clamp(34px,8vw,44px)] leading-[1.05]">{anio}</p>
+            <p className="m-0 mt-1 text-[18px] italic text-tinta-suave">{lugar}</p>
           </div>
         </motion.div>
       ))}
@@ -56,31 +65,26 @@ export default function Historia() {
           </motion.div>
         </div>
 
-        {/* fotos grandes */}
-        <div className="relative mx-auto mt-14 w-[min(94vw,680px)]">
-          <div className="relative">
-          <motion.div className="relative bg-[#FBFAF6] papel p-[3%] pb-[10%] luz"
-            initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }}>
-            <div className="foto-muestra aspect-[4/5]"><span>Foto principal</span></div>
+        {/* collage de fotos */}
+        <div className="relative mx-auto mt-14 h-[min(150vw,760px)] w-[min(100vw,720px)]">
+          <motion.div className="absolute left-[3%] top-[2%] flex h-[90%] w-[35%] flex-col gap-[3%] bg-[#FBFAF6] papel p-[3%] pb-[9%] luz"
+            initial={{ opacity: 0, y: 40, rotate: -12 }} whileInView={{ opacity: 1, y: 0, rotate: -5 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }}>
+            {[1, 2, 3, 4].map((n) => <div key={n} className="foto-muestra flex-1"><span>Foto {n}</span></div>)}
           </motion.div>
-          <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute bottom-[-10%] right-[-5%] z-[2] w-[30%] origin-[50%_90%]" style={{ filter: 'drop-shadow(0 12px 14px rgba(40,30,15,.25))' }}
-            initial={{ opacity: 0, rotate: 14, y: 30 }} whileInView={{ opacity: 1, rotate: 4, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3, type: 'spring', stiffness: 60, damping: 11 }} />
-          </div>
-          <div className="mt-[9%] grid grid-cols-2 gap-[4%]">
-            {[1, 2, 3, 4].map((n) => (
-              <motion.div key={n} className="bg-[#FBFAF6] papel p-[5%] pb-[16%] luz"
-                initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.08 * n, type: 'spring', stiffness: 90, damping: 14 }}>
-                <div className="foto-muestra aspect-[4/5]"><span>Foto {n}</span></div>
-              </motion.div>
-            ))}
-          </div>
+          <motion.div className="absolute left-[40%] top-[4%] w-[55%] bg-[#FBFAF6] papel p-[2.2%] pb-[9%] luz"
+            initial={{ opacity: 0, y: 50, rotate: 12 }} whileInView={{ opacity: 1, y: 0, rotate: 4 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.15, type: 'spring', stiffness: 80, damping: 14 }}>
+            <div className="foto-muestra aspect-[4/4.4]"><span>Foto principal</span></div>
+          </motion.div>
+          <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute bottom-[-4%] right-[-1%] w-[34%] origin-[50%_90%] md:right-[-22%] md:w-[27%]" style={{ filter: 'drop-shadow(0 12px 14px rgba(40,30,15,.25))' }}
+            initial={{ opacity: 0, rotate: 20, y: 30 }} whileInView={{ opacity: 1, rotate: 6, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3, type: 'spring', stiffness: 60, damping: 11 }} />
         </div>
 
         {/* relato */}
         <div className="mx-auto mt-16 max-w-[720px] text-left text-[clamp(19px,1.7vw,22px)] leading-[1.75] text-tinta-suave">
-          <Revela as="p" className="mb-6 first-letter:float-left first-letter:pr-2.5 first-letter:pt-2 first-letter:font-script first-letter:text-[3.4em] first-letter:leading-[.8] first-letter:text-vino">[Aquí va su historia. Por ejemplo: cómo se conocieron, dónde fue su primera cita y qué fue lo primero que les llamó la atención del otro.]</Revela>
-          <Revela as="p" className="mb-6">[Un segundo párrafo con los momentos que los marcaron: viajes, retos, risas y cómo su amor fue creciendo con el tiempo.]</Revela>
-          <Revela as="p" className="mb-6">[Un cierre con la propuesta de matrimonio y lo felices que están de compartir este nuevo comienzo con las personas que más quieren.]</Revela>
+          <Revela as="p" className="mb-6 first-letter:float-left first-letter:pr-2.5 first-letter:pt-2 first-letter:font-script first-letter:text-[3.4em] first-letter:leading-[.8] first-letter:text-vino">En el 2015 nos conocimos en el colegio. Manuel era uno de los mejores amigos de Mariana y, aunque parezca difícil de creer, ¡a ninguno le gustaba el otro! Pero, como dicen, las mejores historias comienzan cuando menos te lo esperás.</Revela>
+          <Revela as="p" className="mb-6">En el 2019 llegó nuestra primera cita, nada más y nada menos que en Rostipollos de Paseo Metrópoli (un lugar que ya ni existe, pero que siempre tendrá un espacio especial en nuestra historia). Y el 24 de mayo del 2020, aquella amistad se convirtió oficialmente en una historia de amor.</Revela>
+          <Revela as="p" className="mb-6">Seis años después, seguimos siendo ese dúo de personalidades completamente diferentes, pero que se complementan a la perfección. En febrero del 2026 dimos un gran paso: ¡nos fuimos a vivir juntos! Y ahora compartimos nuestro hogar con Maggie, Togui y Luna, quienes hacen que nuestra pequeña familia sea aún más especial.</Revela>
+          <Revela as="p" className="mb-6">Y pensar que todo comenzó con una amistad en el colegio… Hoy nos preparamos para nuestra aventura más importante: decir «Sí, acepto» ante Dios y rodeados de las personas que más queremos. No podríamos estar más felices de compartir este nuevo capítulo con ustedes.</Revela>
         </div>
 
         <LineaDeTiempo />

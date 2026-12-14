@@ -3,40 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useMM, useVuelo } from '../estado.jsx';
 import { A } from '../assets.js';
 import { CONFIG } from '../config.js';
-import { fechaCorta, fechaLarga, horaTexto, calGoogle, calOutlook, mapa, SUAVE } from '../util.js';
+import { fechaCorta, fechaLarga, horaTexto, calAndroid, calArchivo, tipoDispositivo, mapa, SUAVE } from '../util.js';
 import { Pagina, Nav, Revela, Titulo, Boton, Divisor } from './comunes.jsx';
 
-/* un solo botón: al tocarlo se despliegan las opciones de calendario */
+/* un solo botón: abre el calendario del propio dispositivo (iPhone, Android o compu) */
 function AgregarCalendario() {
-  const [abierto, setAbierto] = useState(false);
-  const opciones = [
-    ['Google Calendar', calGoogle, { target: '_blank', rel: 'noopener' }],
-    ['Calendario de iPhone / Mac', './boda.ics', {}],
-    ['Outlook', calOutlook, { target: '_blank', rel: 'noopener' }],
-  ];
+  const tipo = tipoDispositivo();
+  const href = tipo === 'android' ? calAndroid : calArchivo;
+  const extra = tipo === 'otro' ? { download: 'boda-mariana-manuel.ics' } : {};
   return (
-    <div className="relative mt-4">
-      <Boton type="button" onClick={() => setAbierto((v) => !v)} aria-expanded={abierto}>
-        Agregar al calendario
-        <motion.span aria-hidden="true" className="ml-2 inline-block text-[11px]" animate={{ rotate: abierto ? 180 : 0 }}>▾</motion.span>
-      </Boton>
-      <AnimatePresence initial={false}>
-        {abierto && (
-          <motion.div key="cal" className="overflow-hidden"
-            initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: SUAVE }}>
-            <div className="mx-auto mt-3 flex max-w-[280px] flex-col gap-2">
-              {opciones.map(([t, href, extra], i) => (
-                <motion.a key={t} href={href} {...extra} onClick={() => setTimeout(() => setAbierto(false), 300)}
-                  initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i }}
-                  className="flex min-h-11 items-center justify-center rounded-[12px] border border-oro/70 bg-[#FBF8F0] px-4 text-[17px] text-olivo no-underline shadow-[0_3px_8px_rgba(40,40,15,.12)] active:scale-[.98]">
-                  {t}
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <div className="relative mt-5">
+      <Boton href={href} {...extra}>Agregar al calendario</Boton>
     </div>
   );
 }
