@@ -74,13 +74,6 @@ function Hero({ yaVisto }) {
       <motion.img src={A.sello} alt="" className="absolute" style={{ left: u(255), top: u(500), width: u(90), height: u(90), filter: 'drop-shadow(0 6px 8px rgba(20,20,8,.4))' }}
         initial={ini({ opacity: 0, y: -46, scale: 1.7 })} animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ delay: d(1.95), type: 'spring', stiffness: 320, damping: 14 }} />
-      {/* tira de fotos */}
-      <motion.div className="absolute flex flex-col gap-[calc(var(--u)*10)] bg-[#FBFAF6] luz"
-        style={{ left: u(462), top: u(110), width: u(128), padding: `${u(12)} ${u(12)} ${u(40)}` }}
-        initial={ini({ opacity: 0, y: 40, rotate: 14 })} animate={{ opacity: 1, y: 0, rotate: 7 }}
-        transition={{ delay: d(2.05), duration: 0.9, ease: SUAVE }}>
-        {[FOTOS.nariz, FOTOS.risa, FOTOS.mano].map((f, i) => <FotoHD key={i} f={f} sizes="30vw" />)}
-      </motion.div>
       {/* amaranto que se desenrolla y luego se mece */}
       <motion.img src={A.amaranto} alt="" className="pointer-events-none absolute origin-top"
         style={{ left: u(-4), top: u(252), width: u(112), height: u(466), filter: 'drop-shadow(0 10px 12px rgba(30,30,10,.3))' }}
@@ -227,6 +220,46 @@ function SobreRSVP({ onAbrir }) {
   );
 }
 
+/* ======================================================================
+   Fotos grandes en collage (mismo estilo que Confirma tu asistencia)
+   ====================================================================== */
+function FotoCollage({ f, x, y, w, rot, delay = 0, hilo, z = 1, pos }) {
+  const [v, setV] = useState(null);
+  return (
+    <>
+      <motion.button type="button" onClick={() => setV(f)} aria-label={`Ver foto: ${f.alt}`}
+        className="absolute block cursor-zoom-in bg-[#FBFAF6] papel"
+        style={{ left: u(x), top: u(y), width: u(w), zIndex: z, padding: `${u(9)} ${u(9)} ${u(30)}`, boxShadow: '1px 2px 3px rgba(40,30,15,.18), 10px 22px 30px rgba(40,30,15,.2)' }}
+        initial={{ opacity: 0, y: 50, rotate: rot * 2.5 }} whileInView={{ opacity: 1, y: 0, rotate: rot }} viewport={{ once: true, amount: 0.3 }}
+        whileTap={{ scale: 0.98 }} transition={{ delay, type: 'spring', stiffness: 70, damping: 13 }}>
+        {hilo && <span className="absolute left-[24%] top-0 w-px origin-bottom -translate-y-full rotate-[-8deg] bg-[#2E2A20]/70" style={{ height: u(70) }} />}
+        <img src={src(f.n, 800)} srcSet={srcSet(f.n)} sizes="(min-width: 680px) 460px, 70vw" alt={f.alt} loading="lazy" decoding="async"
+          className="block w-full object-cover" style={{ aspectRatio: f.r, objectPosition: pos }} />
+      </motion.button>
+      <Visor f={v} onCerrar={() => setV(null)} />
+    </>
+  );
+}
+function Fotos() {
+  const dia = isNaN(FECHA) ? '' : ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][FECHA.getDay()];
+  return (
+    <section aria-label="Fotos de Mariana y Manuel" className="relative mx-auto mt-[clamp(30px,8vw,70px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1130', '--u': 'calc(100cqw / 600)' }}>
+      <FotoCollage f={FOTOS.nariz} x={20} y={70} w={400} rot={-3} hilo delay={0.05} z={2} />
+      <motion.div className="absolute flex flex-col items-center justify-center papel-olivo fibras text-center"
+        style={{ left: u(380), top: u(0), width: u(205), height: u(150), zIndex: 3, boxShadow: '0 10px 20px rgba(30,30,10,.25)' }}
+        initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.25, duration: 0.9, ease: SUAVE }}>
+        <p className="sc m-0 text-[calc(var(--u)*22)] tracking-[.14em] text-[#F3EAD2]">{dia}</p>
+        <p className="sc m-0 mt-[calc(var(--u)*6)] text-[calc(var(--u)*21)] tracking-[.06em] text-[#F3EAD2]">{fechaTexto}</p>
+      </motion.div>
+      <FotoCollage f={FOTOS.fecha} x={300} y={300} w={280} rot={3} delay={0.15} z={3} />
+      <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute" style={{ left: u(250), top: u(255), width: u(120), zIndex: 4, filter: 'drop-shadow(0 8px 10px rgba(40,30,15,.25))' }}
+        initial={{ opacity: 0, scale: 0.7, rotate: -20 }} whileInView={{ opacity: 1, scale: 1, rotate: -8 }} viewport={{ once: true }} transition={{ delay: 0.6, type: 'spring', stiffness: 120, damping: 12 }} />
+      <FotoCollage f={FOTOS.risa} x={14} y={430} w={330} rot={2.5} delay={0.1} z={2} />
+      <FotoCollage f={FOTOS.mano} x={60} y={760} w={420} rot={-2} delay={0.1} z={2} />
+    </section>
+  );
+}
+
 function Mesa() {
   const { volar } = useMM();
   const ref = useRef(null);
@@ -239,13 +272,9 @@ function Mesa() {
     setTimeout(() => volar(clave, el, destino), reduceMovimiento() ? 0 : 260);
   };
   return (
-    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1480', '--u': 'calc(100cqw / 600)' }}>
+    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1180', '--u': 'calc(100cqw / 600)' }}>
       {/* ---- canción + detalles + fotos (collage) ---- */}
       <Disco progreso={p} />
-      <Pieza x={34} y={254} w={430} h={323} rot={-5} z={0} capa={2} retraso={0.1} progreso={p}>
-        <img src={A.bandeja} alt="" className="block size-full luz" />
-      </Pieza>
-      <Pieza x={110} y={276} w={170} rot={-11} z={9} capa={3} retraso={0.2} progreso={p}><Polaroid foto={FOTOS.mano} /></Pieza>
       <Pieza x={300} y={86} w={290} h={328} rot={7} z={16} capa={4} retraso={0.15} progreso={p} className="hover:!z-[9] active:!z-[9]" data-pieza>
         <Tarjeta onTap={vuela('det', 'detalles')} label="Ver los detalles" rot={7}>
           <div className="absolute papel-vino" style={{ left: '5.5%', right: '23%', top: '5%', bottom: '5%' }} />
@@ -257,22 +286,20 @@ function Mesa() {
           </div>
         </Tarjeta>
       </Pieza>
-      <Pieza x={235} y={321} w={170} rot={7} z={9} capa={5} retraso={0.3} progreso={p}><Polaroid foto={FOTOS.risa} /></Pieza>
 
       {/* ---- confirmación ---- */}
-      <Pieza x={16} y={690} w={350} h={236} rot={-5} z={11} capa={2} progreso={p} data-pieza>
+      <Pieza x={16} y={450} w={350} h={236} rot={-5} z={11} capa={2} progreso={p} data-pieza>
         <SobreRSVPConector />
       </Pieza>
-      <Pieza x={374} y={652} w={220} rot={6} z={9} capa={3} retraso={0.15} progreso={p}><Polaroid cinta foto={FOTOS.fecha} /></Pieza>
 
       {/* ---- nuestra historia ---- */}
-      <Pieza x={12} y={1146} w={272} h={203} rot={-4} z={9} capa={2} retraso={0.1} progreso={p}>
+      <Pieza x={12} y={846} w={272} h={203} rot={-4} z={9} capa={2} retraso={0.1} progreso={p}>
         <div className="relative size-full luz">
           <img src={src(FOTOS.nariz.n, 800)} srcSet={srcSet(FOTOS.nariz.n)} sizes="40vw" alt="" loading="lazy" className="absolute rounded-[50%] object-cover" style={{ left: '12.6%', right: '12.4%', top: '14%', bottom: '14.6%', width: '75%', height: '71.4%', objectPosition: '58% 40%' }} />
           <img src={A.marco} alt="" className="absolute inset-0 size-full" />
         </div>
       </Pieza>
-      <Pieza x={300} y={1040} w={284} h={390} rot={3} z={11} capa={3} progreso={p} data-pieza>
+      <Pieza x={300} y={740} w={284} h={390} rot={3} z={11} capa={3} progreso={p} data-pieza>
         <Tarjeta onTap={vuela('hist', 'historia')} label="Leer nuestra historia" rot={3}>
           <div className="papel borde-mano absolute inset-0 rounded-t-[50%_36%] rounded-b-[10px]" style={{ borderRadius: `${u(142)} ${u(142)} ${u(10)} ${u(10)}` }} />
           <div className="marco-foil absolute" style={{ inset: u(10), borderRadius: `${u(132)} ${u(132)} ${u(6)} ${u(6)}` }} />
@@ -283,7 +310,7 @@ function Mesa() {
           </div>
         </Tarjeta>
       </Pieza>
-      <Pieza x={258} y={1004} w={142} h={256} rot={12} z={19} capa={4} retraso={0.35} progreso={p} className="pointer-events-none">
+      <Pieza x={258} y={704} w={142} h={256} rot={12} z={19} capa={4} retraso={0.35} progreso={p} className="pointer-events-none">
         <img src={A.ramoMorado} alt="" className="block size-full" style={{ filter: 'drop-shadow(0 10px 12px rgba(40,20,20,.28))' }} />
       </Pieza>
 
@@ -367,6 +394,7 @@ export default function Inicio() {
         <button type="button" onClick={() => ir('rsvp')} className="sc min-h-11 cursor-pointer text-[14px] text-vino">R.S.V.P.</button>
       </motion.nav>
       <Hero yaVisto={yaVisto} />
+      <Fotos />
       <Mesa />
       <Cierre />
     </Pagina>
