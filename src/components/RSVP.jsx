@@ -3,7 +3,9 @@ import { motion, AnimatePresence, useAnimate } from 'framer-motion';
 import { useMM } from '../estado.jsx';
 import { A } from '../assets.js';
 import { CONFIG } from '../config.js';
-import { SUAVE } from '../util.js';
+import { SUAVE, fechaTexto, FECHA, DIAS } from '../util.js';
+import fotoA from '../assets/historia-2019.webp';
+import fotoB from '../assets/rsvp-utah.webp';
 import { Pagina, Nav } from './comunes.jsx';
 
 const E = { anillo: '\u{1F48D}', brillo: '✨', ramo: '\u{1F490}', corazon: '\u{1F90D}', persona: '\u{1F464}', alerta: '⚠️', musica: '\u{1F3B6}', carta: '\u{1F48C}', ok: '✅', fiesta: '\u{1F389}' };
@@ -24,6 +26,34 @@ function mensaje(d) {
   if (d.mensaje.trim()) l.push('', `${E.carta} *Mensaje para los novios:*`, `_“${d.mensaje.trim()}”_`);
   l.push('', si ? `¡Nos vemos en el gran día! ${E.fiesta}` : `Con cariño ${E.corazon}`);
   return l.join('\n');
+}
+
+/* collage de bienvenida: dos polaroids, etiqueta con la fecha y ramo */
+const u = (n) => `calc(100cqw * ${n} / 600)`;
+function Polaroid({ foto, pos, alt, x, y, w, rot, delay, hilo }) {
+  return (
+    <motion.div className="absolute bg-[#FBFAF6] papel" style={{ left: u(x), top: u(y), width: u(w), padding: `${u(14)} ${u(14)} ${u(54)}`, boxShadow: '1px 2px 3px rgba(40,30,15,.18), 10px 22px 30px rgba(40,30,15,.2)' }}
+      initial={{ opacity: 0, y: 40, rotate: rot * 2.5 }} animate={{ opacity: 1, y: 0, rotate: rot }} transition={{ delay, type: 'spring', stiffness: 70, damping: 13 }}>
+      {hilo && <span className="absolute left-[22%] top-0 h-[calc(100cqw*70/600)] w-px origin-bottom -translate-y-full rotate-[-8deg] bg-[#2E2A20]/70" />}
+      <img src={foto} alt={alt} className="block aspect-[4/5] w-full object-cover" style={{ objectPosition: pos }} />
+    </motion.div>
+  );
+}
+function Collage() {
+  const dia = isNaN(FECHA) ? '' : DIAS[FECHA.getDay()];
+  return (
+    <div className="relative mx-auto mb-14 w-full max-w-[600px] [container-type:inline-size]" style={{ aspectRatio: '600 / 700' }} aria-hidden="true">
+      <motion.div className="absolute flex flex-col items-center justify-center papel-olivo fibras text-center" style={{ left: u(300), top: u(0), width: u(290), height: u(190), boxShadow: '0 10px 20px rgba(30,30,10,.25)' }}
+        initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.9, ease: SUAVE }}>
+        <p className="sc m-0 text-[calc(100cqw*26/600)] tracking-[.14em] text-[#F3EAD2]">{dia}</p>
+        <p className="sc m-0 mt-[calc(100cqw*6/600)] text-[calc(100cqw*30/600)] tracking-[.08em] text-[#F3EAD2]">{fechaTexto}</p>
+      </motion.div>
+      <Polaroid foto={fotoA} pos="50% 30%" alt="" x={30} y={70} w={290} rot={-4} delay={0.45} hilo />
+      <Polaroid foto={fotoB} pos="50% 35%" alt="" x={300} y={240} w={270} rot={3} delay={0.65} />
+      <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute" style={{ left: u(245), top: u(150), width: u(130), filter: 'drop-shadow(0 8px 10px rgba(40,30,15,.25))' }}
+        initial={{ opacity: 0, scale: 0.7, rotate: -20 }} animate={{ opacity: 1, scale: 1, rotate: -8 }} transition={{ delay: 0.95, type: 'spring', stiffness: 120, damping: 12 }} />
+    </div>
+  );
 }
 
 const campo = 'w-full bg-transparent text-[20px] text-tinta outline-none';
@@ -70,6 +100,8 @@ export default function RSVP() {
           <h1 className="script text-[clamp(56px,7vw,88px)]">Confirma tu asistencia</h1>
           <p className="sc mt-3 text-[15px] text-vino">Por favor confirma a más tardar el <span className="whitespace-nowrap">{CONFIG.fechaLimite}</span></p>
         </motion.div>
+
+        <Collage />
 
         {/* la tarjeta sale del sobre y se sella */}
         <motion.div ref={scope} className="relative mx-auto w-full max-w-[760px] papel px-[clamp(20px,6vw,64px)] py-[clamp(40px,6vw,64px)]"

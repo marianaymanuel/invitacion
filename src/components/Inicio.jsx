@@ -5,6 +5,20 @@ import { A } from '../assets.js';
 import { CONFIG } from '../config.js';
 import { FECHA, fechaTexto, u, SUAVE, reduceMovimiento } from '../util.js';
 import { Pagina, useGiro } from './comunes.jsx';
+import { FOTOS, src, srcSet, Visor } from './Galeria.jsx';
+
+/* foto real en alta definición; al tocarla se ve a pantalla completa */
+function FotoHD({ f, sizes = '45vw', className = '', style }) {
+  const [v, setV] = useState(null);
+  return (
+    <>
+      <button type="button" onClick={() => setV(f)} aria-label={`Ver foto: ${f.alt}`} className={`relative block w-full cursor-zoom-in overflow-hidden bg-[#D9D5C8] ${className}`} style={{ aspectRatio: f.r, ...style }}>
+        <img src={src(f.n, 800)} srcSet={srcSet(f.n)} sizes={sizes} alt={f.alt} loading="lazy" decoding="async" className="block size-full object-cover" />
+      </button>
+      <Visor f={v} onCerrar={() => setV(null)} />
+    </>
+  );
+}
 
 /* ======================================================================
    1 · Sobre abierto (entra en ~3 s: sube, se abre, sale la invitación…)
@@ -62,10 +76,10 @@ function Hero({ yaVisto }) {
         transition={{ delay: d(1.95), type: 'spring', stiffness: 320, damping: 14 }} />
       {/* tira de fotos */}
       <motion.div className="absolute flex flex-col gap-[calc(var(--u)*10)] bg-[#FBFAF6] luz"
-        style={{ left: u(462), top: u(110), width: u(128), height: u(520), padding: `${u(12)} ${u(12)} ${u(40)}` }}
+        style={{ left: u(462), top: u(110), width: u(128), padding: `${u(12)} ${u(12)} ${u(40)}` }}
         initial={ini({ opacity: 0, y: 40, rotate: 14 })} animate={{ opacity: 1, y: 0, rotate: 7 }}
         transition={{ delay: d(2.05), duration: 0.9, ease: SUAVE }}>
-        {[1, 2, 3, 4].map((n) => <div key={n} className="foto-muestra flex-1"><span>Foto {n}</span></div>)}
+        {[FOTOS.nariz, FOTOS.risa, FOTOS.mano].map((f, i) => <FotoHD key={i} f={f} sizes="30vw" />)}
       </motion.div>
       {/* amaranto que se desenrolla y luego se mece */}
       <motion.img src={A.amaranto} alt="" className="pointer-events-none absolute origin-top"
@@ -121,7 +135,7 @@ function Tarjeta({ onTap, label, children, className = '', rot = 0 }) {
 function Polaroid({ texto = 'Foto polaroid', foto, cinta, alto }) {
   return (
     <div className={`relative size-full bg-[#FBFAF6] papel luz ${cinta ? 'cinta' : ''}`} style={{ padding: `${u(10)} ${u(10)} ${u(34)}` }}>
-      <div className="foto-muestra w-full" style={{ height: u(alto) }}><span>{texto}</span></div>
+      {foto ? <FotoHD f={foto} /> : <div className="foto-muestra w-full" style={{ height: u(alto) }}><span>{texto}</span></div>}
     </div>
   );
 }
@@ -231,7 +245,7 @@ function Mesa() {
       <Pieza x={34} y={254} w={430} h={323} rot={-5} z={0} capa={2} retraso={0.1} progreso={p}>
         <img src={A.bandeja} alt="" className="block size-full luz" />
       </Pieza>
-      <Pieza x={110} y={276} w={170} rot={-11} z={9} capa={3} retraso={0.2} progreso={p}><Polaroid texto="Foto 1" alto={150} /></Pieza>
+      <Pieza x={110} y={276} w={170} rot={-11} z={9} capa={3} retraso={0.2} progreso={p}><Polaroid foto={FOTOS.mano} /></Pieza>
       <Pieza x={300} y={86} w={290} h={328} rot={7} z={16} capa={4} retraso={0.15} progreso={p} className="hover:!z-[9] active:!z-[9]" data-pieza>
         <Tarjeta onTap={vuela('det', 'detalles')} label="Ver los detalles" rot={7}>
           <div className="absolute papel-vino" style={{ left: '5.5%', right: '23%', top: '5%', bottom: '5%' }} />
@@ -243,18 +257,18 @@ function Mesa() {
           </div>
         </Tarjeta>
       </Pieza>
-      <Pieza x={235} y={321} w={170} rot={7} z={9} capa={5} retraso={0.3} progreso={p}><Polaroid texto="Foto 2" alto={150} /></Pieza>
+      <Pieza x={235} y={321} w={170} rot={7} z={9} capa={5} retraso={0.3} progreso={p}><Polaroid foto={FOTOS.risa} /></Pieza>
 
       {/* ---- confirmación ---- */}
       <Pieza x={16} y={690} w={350} h={236} rot={-5} z={11} capa={2} progreso={p} data-pieza>
         <SobreRSVPConector />
       </Pieza>
-      <Pieza x={374} y={652} w={220} rot={6} z={9} capa={3} retraso={0.15} progreso={p}><Polaroid cinta alto={200} /></Pieza>
+      <Pieza x={374} y={652} w={220} rot={6} z={9} capa={3} retraso={0.15} progreso={p}><Polaroid cinta foto={FOTOS.fecha} /></Pieza>
 
       {/* ---- nuestra historia ---- */}
       <Pieza x={12} y={1146} w={272} h={203} rot={-4} z={9} capa={2} retraso={0.1} progreso={p}>
         <div className="relative size-full luz">
-          <div className="foto-muestra absolute rounded-[50%]" style={{ left: '12.6%', right: '12.4%', top: '14%', bottom: '14.6%', boxShadow: 'inset 0 0 0 1px rgba(60,45,20,.15),inset 0 6px 14px rgba(60,45,20,.28)' }}><span>Foto</span></div>
+          <img src={src(FOTOS.nariz.n, 800)} srcSet={srcSet(FOTOS.nariz.n)} sizes="40vw" alt="" loading="lazy" className="absolute rounded-[50%] object-cover" style={{ left: '12.6%', right: '12.4%', top: '14%', bottom: '14.6%', width: '75%', height: '71.4%', objectPosition: '58% 40%' }} />
           <img src={A.marco} alt="" className="absolute inset-0 size-full" />
         </div>
       </Pieza>
