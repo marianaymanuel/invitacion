@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { motion, AnimatePresence, useAnimate } from 'framer-motion';
 import { useMM } from '../estado.jsx';
 import { A } from '../assets.js';
@@ -75,6 +75,14 @@ export default function RSVP() {
   const [enviado, setEnviado] = useState(false);
   const [scope, animate] = useAnimate();
   const set = (k) => (e) => { setD({ ...d, [k]: e.target.value }); setError(''); };
+  /* siempre abre desde arriba (no hereda la posición de la página principal) */
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const arriba = () => { window.__lenis?.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); };
+    arriba();
+    const t = setTimeout(arriba, 60);
+    return () => clearTimeout(t);
+  }, []);
 
   function enviar(e) {
     e.preventDefault();

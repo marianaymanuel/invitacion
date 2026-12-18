@@ -30,7 +30,8 @@ function useScrollSuave(activo) {
   useEffect(() => {
     if (!activo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const l = new Lenis({ autoRaf: true, lerp: 0.11 });
-    return () => l.destroy();
+    window.__lenis = l;
+    return () => { l.destroy(); window.__lenis = null; };
   }, [activo]);
 }
 
