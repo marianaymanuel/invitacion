@@ -48,7 +48,7 @@ function LineaDeTiempo() {
 }
 
 /* tira de 4: fotos de la sesión, encuadradas en las caras */
-const TIRA = [[FOTOS.risa, '62% 35%'], [FOTOS.mano, '58% 35%'], [FOTOS.fecha, '60% 55%'], [FOTOS.nariz, '60% 35%']];
+const TIRA = [[FOTOS.fecha, '60% 55%'], [FOTOS.nariz, '60% 35%'], [FOTOS.risa, '62% 35%'], [FOTOS.mano, '58% 35%']];
 
 export default function Historia() {
   const [ver, setVer] = useState(null);
@@ -82,8 +82,8 @@ export default function Historia() {
           </motion.div>
           <motion.div className="absolute left-[40%] top-[4%] w-[55%] bg-[#FBFAF6] papel p-[2.2%] pb-[9%] luz"
             initial={{ opacity: 0, y: 50, rotate: 12 }} whileInView={{ opacity: 1, y: 0, rotate: 4 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.15, type: 'spring', stiffness: 80, damping: 14 }}>
-            <button type="button" onClick={() => setVer(FOTOS.nariz)} aria-label={`Ver foto: ${FOTOS.nariz.alt}`} className="relative block aspect-[4/4.4] w-full cursor-zoom-in overflow-hidden bg-[#D9D5C8]">
-              <img src={srcG(FOTOS.nariz.n, 1400)} srcSet={srcSetG(FOTOS.nariz.n)} sizes="(min-width: 720px) 400px, 56vw" alt={FOTOS.nariz.alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: '57% 50%' }} />
+            <button type="button" onClick={() => setVer(FOTOS.abrazo)} aria-label={`Ver foto: ${FOTOS.abrazo.alt}`} className="relative block aspect-[4/4.4] w-full cursor-zoom-in overflow-hidden bg-[#D9D5C8]">
+              <img src={srcG(FOTOS.abrazo.n, 1400)} srcSet={srcSetG(FOTOS.abrazo.n)} sizes="(min-width: 720px) 400px, 56vw" alt={FOTOS.abrazo.alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: '50% 38%' }} />
             </button>
           </motion.div>
           <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute bottom-[-4%] right-[-1%] w-[34%] origin-[50%_90%] md:right-[-22%] md:w-[27%]" style={{ filter: 'drop-shadow(0 12px 14px rgba(40,30,15,.25))' }}

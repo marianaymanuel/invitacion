@@ -16,6 +16,7 @@ export const FOTOS = {
   anillo: { n: 'anillo', r: '2 / 3', alt: 'Mariana muestra su anillo de compromiso' },
   cara: { n: 'cara', r: '2 / 3', alt: 'Manuel toma la cara de Mariana junto al carro' },
   baile: { n: 'baile', r: '2 / 3', alt: 'Mariana y Manuel bailando en el camino del bosque' },
+  abrazo: { n: 'abrazo', r: '2 / 3', alt: 'Mariana abraza a Manuel por la espalda en el bosque' },
   mano: { n: 'pastel-mano', r: '3 / 2', alt: 'Mariana y Manuel probando el pastel' },
 };
 
