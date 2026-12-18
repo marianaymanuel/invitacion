@@ -272,17 +272,17 @@ function Mesa() {
     setTimeout(() => volar(clave, el, destino), reduceMovimiento() ? 0 : 260);
   };
   return (
-    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1180', '--u': 'calc(100cqw / 600)' }}>
+    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1200', '--u': 'calc(100cqw / 600)' }}>
       {/* ---- canción + detalles + fotos (collage) ---- */}
       <Disco progreso={p} />
-      <Pieza x={300} y={86} w={290} h={328} rot={7} z={16} capa={4} retraso={0.15} progreso={p} className="hover:!z-[9] active:!z-[9]" data-pieza>
-        <Tarjeta onTap={vuela('det', 'detalles')} label="Ver los detalles" rot={7}>
+      <Pieza x={262} y={60} w={332} h={376} rot={4} z={16} capa={4} retraso={0.15} progreso={p} className="hover:!z-[9] active:!z-[9]" data-pieza>
+        <Tarjeta onTap={vuela('det', 'detalles')} label="Ver los detalles" rot={4}>
           <div className="absolute papel-vino" style={{ left: '5.5%', right: '23%', top: '5%', bottom: '5%' }} />
           <img src={A.encaje} alt="" className="absolute inset-0 size-full" />
           <div className="absolute flex flex-col items-center justify-center text-center" style={{ left: '14%', right: '33%', top: '15%', bottom: '15%' }}>
-            <p className="script m-0 text-[calc(var(--u)*44)] leading-[.9] text-[#4A2E22]">Los<br />detalles</p>
+            <p className="script m-0 text-[calc(var(--u)*58)] leading-[.9] text-[#4A2E22]">Los<br />detalles</p>
             <div className="foil my-[calc(var(--u)*12)] h-px w-[46%]" />
-            <p className="tocar m-0 text-[calc(var(--u)*15)] text-vino">Toca aquí</p>
+            <p className="tocar m-0 text-[calc(var(--u)*19)] text-vino">Toca aquí</p>
           </div>
         </Tarjeta>
       </Pieza>
@@ -293,9 +293,9 @@ function Mesa() {
       </Pieza>
 
       {/* ---- nuestra historia ---- */}
-      <Pieza x={12} y={846} w={272} h={203} rot={-4} z={9} capa={2} retraso={0.1} progreso={p}>
+      <Pieza x={0} y={870} w={340} h={254} rot={-3} z={13} capa={2} retraso={0.1} progreso={p}>
         <div className="relative size-full luz">
-          <img src={src(FOTOS.nariz.n, 800)} srcSet={srcSet(FOTOS.nariz.n)} sizes="40vw" alt="" loading="lazy" className="absolute rounded-[50%] object-cover" style={{ left: '12.6%', right: '12.4%', top: '14%', bottom: '14.6%', width: '75%', height: '71.4%', objectPosition: '58% 40%' }} />
+          <img src={src(FOTOS.carro.n, 800)} srcSet={srcSet(FOTOS.carro.n)} sizes="50vw" alt="" loading="lazy" className="absolute rounded-[50%] object-cover" style={{ left: '12.6%', right: '12.4%', top: '14%', bottom: '14.6%', width: '75%', height: '71.4%', objectPosition: '48% 66%' }} />
           <img src={A.marco} alt="" className="absolute inset-0 size-full" />
         </div>
       </Pieza>

@@ -11,6 +11,7 @@ export const FOTOS = {
   nariz: { n: 'pastel-nariz', r: '3 / 2', alt: 'Mariana le pone pastel en la nariz a Manuel' },
   fecha: { n: 'pastel-fecha', r: '2 / 3', alt: 'Pastel con la fecha 04.24.27 junto a los zapatos de novia' },
   risa: { n: 'pastel-risa', r: '3 / 2', alt: 'Mariana y Manuel riendo con el pastel' },
+  carro: { n: 'carro', r: '2 / 3', alt: 'Manuel le besa la mano a Mariana junto a un carro antiguo' },
   mano: { n: 'pastel-mano', r: '3 / 2', alt: 'Mariana y Manuel probando el pastel' },
 };
 
