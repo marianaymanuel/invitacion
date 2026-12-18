@@ -1,7 +1,8 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useMM, useVuelo } from '../estado.jsx';
 import { A } from '../assets.js';
+import { FOTOS, src as srcG, srcSet as srcSetG, Visor } from './Galeria.jsx';
 import foto2015 from '../assets/historia-2015.webp';
 import foto2019 from '../assets/historia-2019.webp';
 import foto2026 from '../assets/historia-2026.webp';
@@ -46,7 +47,11 @@ function LineaDeTiempo() {
   );
 }
 
+/* tira de 4: fotos de la sesión, encuadradas en las caras */
+const TIRA = [[FOTOS.risa, '62% 35%'], [FOTOS.mano, '58% 35%'], [FOTOS.fecha, '60% 55%'], [FOTOS.nariz, '60% 35%']];
+
 export default function Historia() {
+  const [ver, setVer] = useState(null);
   const { ir } = useMM();
   const cab = useVuelo('hist');
   return (
@@ -69,15 +74,23 @@ export default function Historia() {
         <div className="relative mx-auto mt-14 h-[min(150vw,760px)] w-[min(100vw,720px)]">
           <motion.div className="absolute left-[3%] top-[2%] flex h-[90%] w-[35%] flex-col gap-[3%] bg-[#FBFAF6] papel p-[3%] pb-[9%] luz"
             initial={{ opacity: 0, y: 40, rotate: -12 }} whileInView={{ opacity: 1, y: 0, rotate: -5 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }}>
-            {[1, 2, 3, 4].map((n) => <div key={n} className="foto-muestra flex-1"><span>Foto {n}</span></div>)}
+            {TIRA.map(([f, pos], i) => (
+              <button key={i} type="button" onClick={() => setVer(f)} aria-label={`Ver foto: ${f.alt}`} className="relative min-h-0 flex-1 cursor-zoom-in overflow-hidden bg-[#D9D5C8]">
+                <img src={srcG(f.n, 800)} srcSet={srcSetG(f.n)} sizes="40vw" alt={f.alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: pos }} />
+              </button>
+            ))}
           </motion.div>
           <motion.div className="absolute left-[40%] top-[4%] w-[55%] bg-[#FBFAF6] papel p-[2.2%] pb-[9%] luz"
             initial={{ opacity: 0, y: 50, rotate: 12 }} whileInView={{ opacity: 1, y: 0, rotate: 4 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.15, type: 'spring', stiffness: 80, damping: 14 }}>
-            <div className="foto-muestra aspect-[4/4.4]"><span>Foto principal</span></div>
+            <button type="button" onClick={() => setVer(FOTOS.nariz)} aria-label={`Ver foto: ${FOTOS.nariz.alt}`} className="relative block aspect-[4/4.4] w-full cursor-zoom-in overflow-hidden bg-[#D9D5C8]">
+              <img src={srcG(FOTOS.nariz.n, 1400)} srcSet={srcSetG(FOTOS.nariz.n)} sizes="(min-width: 720px) 400px, 56vw" alt={FOTOS.nariz.alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" style={{ objectPosition: '57% 50%' }} />
+            </button>
           </motion.div>
           <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute bottom-[-4%] right-[-1%] w-[34%] origin-[50%_90%] md:right-[-22%] md:w-[27%]" style={{ filter: 'drop-shadow(0 12px 14px rgba(40,30,15,.25))' }}
             initial={{ opacity: 0, rotate: 20, y: 30 }} whileInView={{ opacity: 1, rotate: 6, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3, type: 'spring', stiffness: 60, damping: 11 }} />
         </div>
+
+        <Visor f={ver} onCerrar={() => setVer(null)} />
 
         {/* relato */}
         <div className="mx-auto mt-16 max-w-[720px] text-left text-[clamp(19px,1.7vw,22px)] leading-[1.75] text-tinta-suave">
