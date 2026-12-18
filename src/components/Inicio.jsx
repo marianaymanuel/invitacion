@@ -410,6 +410,34 @@ function Cierre() {
   );
 }
 
+/* aviso para que deslicen hacia abajo; desaparece al empezar a bajar */
+function Desliza({ demora }) {
+  const [ver, setVer] = useState(() => window.scrollY < 60);
+  useEffect(() => {
+    const f = () => setVer(window.scrollY < 60);
+    window.addEventListener('scroll', f, { passive: true });
+    return () => window.removeEventListener('scroll', f);
+  }, []);
+  return (
+    <AnimatePresence>
+      {ver && (
+        <motion.button type="button" key="desliza" aria-label="Desliza hacia abajo para ver más"
+          onClick={() => window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' })}
+          className="fixed inset-x-0 bottom-0 z-30 mx-auto flex w-fit cursor-pointer flex-col items-center px-6 pb-[max(18px,env(safe-area-inset-bottom))] pt-3"
+          initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 14, transition: { duration: 0.35 } }}
+          transition={{ delay: demora, duration: 0.8, ease: SUAVE }}>
+          <span className="sc rounded-full bg-[#F4F1E8]/85 px-4 py-1.5 text-[13px] tracking-[.22em] text-vino shadow-[0_4px_14px_rgba(40,30,15,.15)] backdrop-blur-[2px]">Desliza para ver más</span>
+          <motion.svg width="26" height="26" viewBox="0 0 24 24" fill="none" className="mt-1.5 text-oro" aria-hidden="true"
+            animate={{ y: [0, 7, 0], opacity: [0.6, 1, 0.6] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
+            <path d="M5 8l7 7 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M5 3.5l7 7 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" opacity=".45" />
+          </motion.svg>
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function Inicio() {
   const { ir, scrollInicio, vistoInicio } = useMM();
   const yaVisto = useRef(vistoInicio.current).current;
@@ -425,6 +453,7 @@ export default function Inicio() {
         <button type="button" onClick={() => ir('rsvp')} className="sc min-h-11 cursor-pointer text-[14px] text-vino">R.S.V.P.</button>
       </motion.nav>
       <Hero yaVisto={yaVisto} />
+      <Desliza demora={yaVisto ? 0.3 : 3} />
       <Fotos />
       <Mesa />
       <Cierre />
