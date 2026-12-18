@@ -18,6 +18,25 @@ function AgregarCalendario() {
   );
 }
 
+/* número de cuenta: se toca para copiarlo */
+const CUENTA = 'CR45010200009485641740';
+function CopiarCuenta() {
+  const [ok, setOk] = useState(false);
+  const copiar = async () => {
+    try { await navigator.clipboard.writeText(CUENTA); } catch {
+      const t = document.createElement('textarea'); t.value = CUENTA; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    setOk(true); setTimeout(() => setOk(false), 1800);
+  };
+  return (
+    <button type="button" onClick={copiar} aria-label="Copiar número de cuenta"
+      className="mt-[1.6cqw] inline-flex cursor-pointer items-center gap-[1.6cqw] rounded-full border border-oro-claro/50 bg-black/15 px-[3cqw] py-[1cqw] text-oro-claro">
+      <span className="whitespace-nowrap font-semibold tracking-[.04em] text-[clamp(12px,3.2cqw,18px)]">{CUENTA.replace(/(.{4})/g, '$1 ').trim()}</span>
+      <span className="sc whitespace-nowrap text-[clamp(9px,2.2cqw,12px)] text-crema/80">{ok ? '¡Copiada!' : 'Copiar'}</span>
+    </button>
+  );
+}
+
 /* tarjeta suelta de papelería */
 function Tarjeta({ rot = 0, delay = 0, children, className = '' }) {
   return (
@@ -158,10 +177,11 @@ export default function Detalles() {
             <path d="M0 100 L58 48 M150 100 L92 48" stroke="#2A1012" strokeOpacity=".5" strokeWidth=".6" fill="none" vectorEffect="non-scaling-stroke" />
             <rect x="3" y="3" width="144" height="94" fill="none" stroke="#C9A35E" strokeOpacity=".55" strokeWidth=".6" vectorEffect="non-scaling-stroke" />
           </svg>
-          <motion.img src={A.sello} alt="" className="absolute left-1/2 top-[44%] w-[17%] -translate-x-1/2 -translate-y-1/2" style={{ filter: 'drop-shadow(0 5px 6px rgba(20,8,8,.45))' }}
+          <motion.img src={A.sello} alt="" className="absolute left-1/2 top-[32%] w-[15%] -translate-x-1/2 -translate-y-1/2" style={{ filter: 'drop-shadow(0 5px 6px rgba(20,8,8,.45))' }}
             initial={{ scale: 1.8, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.9, type: 'spring', stiffness: 280, damping: 14 }} />
-          <div className="absolute inset-x-[11%] bottom-[7%] top-[58%] flex items-center justify-center text-center">
-            <p className="m-0 text-[clamp(14px,3.6cqw,20px)] italic leading-[1.42] text-crema">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, te agradeceremos que sea en efectivo o al siguiente SINPE Móvil: <span className="whitespace-nowrap not-italic font-semibold text-oro-claro">7130 7873</span></p>
+          <div className="absolute inset-x-[9%] bottom-[6%] top-[50%] flex flex-col items-center justify-center text-center">
+            <p className="m-0 text-[clamp(13px,3.3cqw,19px)] italic leading-[1.4] text-crema">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle con nosotros, te agradeceremos que sea en efectivo, al siguiente SINPE Móvil: <span className="whitespace-nowrap not-italic font-semibold text-oro-claro">7130 7873</span> o a la cuenta bancaria:</p>
+            <CopiarCuenta />
           </div>
         </motion.div>
       </section>
