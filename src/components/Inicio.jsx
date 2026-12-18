@@ -6,6 +6,10 @@ import { CONFIG } from '../config.js';
 import { FECHA, fechaTexto, u, SUAVE, reduceMovimiento } from '../util.js';
 import { Pagina, useGiro } from './comunes.jsx';
 import { FOTOS, src, srcSet, Visor } from './Galeria.jsx';
+import bn600 from '../assets/galeria/bn-600.webp';
+import bn1100 from '../assets/galeria/bn-1100.webp';
+import vol900 from '../assets/galeria/volante-900.webp';
+import vol1600 from '../assets/galeria/volante-1600.webp';
 
 /* foto real en alta definición; al tocarla se ve a pantalla completa */
 function FotoHD({ f, sizes = '45vw', className = '', style }) {
@@ -45,7 +49,7 @@ function Hero({ yaVisto }) {
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 34%,transparent 60%)' }} />
       </motion.div>
       {/* la invitación sale del sobre */}
-      <motion.div className="absolute [container-type:inline-size]" style={{ left: u(100), top: u(150), width: u(380), height: u(470), rotate: -4 }}
+      <motion.div className="absolute [container-type:inline-size]" style={{ left: u(78), top: u(150), width: u(370), height: u(460), rotate: -4 }}
         initial={ini({ opacity: 0, y: '55%', clipPath: 'inset(0 0 50% 0)' })}
         animate={{ opacity: 1, y: '0%', clipPath: 'inset(-10% -10% -10% -10%)' }}
         transition={{ delay: d(1.25), duration: 1, ease: SUAVE }}>
@@ -60,6 +64,17 @@ function Hero({ yaVisto }) {
           <p className="sc m-0 mt-[1.6cqw] text-[3.4cqw] text-olivo">{CONFIG.lugarCorto}</p>
         </div>
       </motion.div>
+      {/* marco marfil con ventana ovalada y la foto en blanco y negro */}
+      <motion.div className="absolute" style={{ left: u(428), top: u(118), width: u(166), height: u(240), rotate: 6 }}
+        initial={ini({ opacity: 0, y: '40%' })} animate={{ opacity: 1, y: '0%' }}
+        transition={{ delay: d(1.55), duration: 1, ease: SUAVE }}>
+        <div className="absolute inset-0 papel" style={{ clipPath: 'polygon(14% 0,86% 0,100% 9%,100% 91%,86% 100%,14% 100%,0 91%,0 9%)', filter: 'drop-shadow(0 6px 10px rgba(40,20,15,.35))' }} />
+        <div className="absolute" style={{ inset: u(7), clipPath: 'polygon(13% 0,87% 0,100% 8.5%,100% 91.5%,87% 100%,13% 100%,0 91.5%,0 8.5%)', boxShadow: 'inset 0 0 0 1px rgba(150,120,70,.35)' }} />
+        <div className="absolute overflow-hidden rounded-[50%]" style={{ left: u(20), right: u(20), top: u(24), bottom: u(24), boxShadow: 'inset 0 4px 10px rgba(0,0,0,.35)' }}>
+          <img src={bn600} srcSet={`${bn600} 600w, ${bn1100} 1100w`} sizes="40vw" alt="Mariana y Manuel junto al carro antiguo" className="size-full object-cover" style={{ objectPosition: '48% 42%' }} />
+        </div>
+        <div className="pointer-events-none absolute rounded-[50%]" style={{ left: u(13), right: u(13), top: u(16), bottom: u(16), border: '2px dotted rgba(170,140,90,.55)' }} />
+      </motion.div>
       {/* bolsillo */}
       <motion.div className="absolute" style={{ left: 0, top: u(430), width: u(600), height: u(218), filter: 'drop-shadow(0 -5px 7px rgba(25,6,6,.38))' }}
         initial={ini({ opacity: 0, y: 46 })} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: SUAVE }}>
@@ -69,6 +84,11 @@ function Hero({ yaVisto }) {
           <path d="M0 2 L300 100 L600 2" stroke="#1E0808" strokeOpacity=".45" strokeWidth="1.5" fill="none" />
           <path d="M0 218 L268 112 M600 218 L332 112" stroke="#1E0808" strokeOpacity=".3" strokeWidth="1.5" fill="none" />
         </svg>
+      </motion.div>
+      {/* etiqueta vino con la fecha */}
+      <motion.div className="absolute flex items-center justify-center papel-vino fibras" style={{ left: u(392), top: u(470), width: u(178), height: u(64), rotate: -3, borderRadius: u(6), boxShadow: '0 6px 12px rgba(25,6,6,.4), inset 0 0 0 1px rgba(220,192,126,.45)' }}
+        initial={ini({ opacity: 0, x: 30 })} animate={{ opacity: 1, x: 0 }} transition={{ delay: d(2.3), duration: 0.8, ease: SUAVE }}>
+        <span className="sc text-[calc(var(--u)*26)] tracking-[.12em] text-[#F1E2B8]">24.04.27</span>
       </motion.div>
       {/* sello que cae con un pequeño rebote */}
       <motion.img src={A.sello} alt="" className="absolute" style={{ left: u(255), top: u(500), width: u(90), height: u(90), filter: 'drop-shadow(0 6px 8px rgba(20,20,8,.4))' }}
@@ -354,7 +374,12 @@ function Cierre() {
   const c = useCuenta();
   const caja = [['D', 'Días'], ['H', 'Horas'], ['M', 'Minutos'], ['S', 'Segundos']];
   return (
-    <section className="flex flex-col items-center px-5 pb-28 pt-12 text-center">
+    <section className="relative isolate flex flex-col items-center overflow-hidden px-5 pb-28 pt-16 text-center">
+      {/* foto de fondo en blanco y negro */}
+      <motion.img src={vol900} srcSet={`${vol900} 900w, ${vol1600} 1600w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy"
+        className="absolute inset-0 -z-10 size-full object-cover" style={{ objectPosition: '60% 45%' }}
+        initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: SUAVE }} />
+      <div className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(180deg,rgba(236,235,230,1) 0%,rgba(20,18,12,.55) 14%,rgba(20,18,12,.62) 60%,rgba(20,18,12,.78) 100%)' }} />
       <motion.div className="flex w-full items-center justify-center gap-4" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1 }}>
         <motion.span className="foil h-px max-w-[110px] flex-1 origin-right" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: SUAVE }} />
         <motion.img src={A.sello} alt="" className="size-[60px]" style={{ filter: 'drop-shadow(0 4px 6px rgba(20,20,8,.3))' }}
@@ -362,21 +387,21 @@ function Cierre() {
         <motion.span className="foil h-px max-w-[110px] flex-1 origin-left" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.1, ease: SUAVE }} />
       </motion.div>
       <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.6, duration: 0.9, ease: SUAVE }}>
-        <p className="sc mt-6 text-[15px] text-vino">Con amor</p>
-        <p className="script mt-2 text-[clamp(46px,6vw,76px)]">{CONFIG.novia} &amp; {CONFIG.novio}</p>
-        <p className="sc mt-2.5 text-[16px] text-olivo">{fechaTexto}</p>
+        <p className="sc mt-6 text-[15px] text-oro-claro">Con amor</p>
+        <p className="script mt-2 text-[clamp(46px,6vw,76px)] text-crema" style={{ textShadow: '0 2px 10px rgba(0,0,0,.4)' }}>{CONFIG.novia} &amp; {CONFIG.novio}</p>
+        <p className="sc mt-2.5 text-[16px] text-[#EDE4CC]">{fechaTexto}</p>
       </motion.div>
-      <motion.div className="mt-12 flex items-start gap-[clamp(8px,2vw,24px)] font-mono text-tinta" aria-label="Cuenta regresiva"
+      <motion.div className="mt-12 flex items-start gap-[clamp(8px,2vw,24px)] font-mono text-crema" aria-label="Cuenta regresiva"
         initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.9, duration: 0.9, ease: SUAVE }}>
         {caja.map(([k, l], i) => (
           <div key={k} className="flex items-start gap-[clamp(8px,2vw,24px)]">
             {i > 0 && <span className="text-[clamp(28px,5vw,60px)] leading-none">:</span>}
-            <div><span className="block text-[clamp(34px,6vw,72px)] leading-none"><Digitos v={c[k]} /></span><span className="sc mt-2 block text-[13px] text-vino">{l}</span></div>
+            <div><span className="block text-[clamp(34px,6vw,72px)] leading-none"><Digitos v={c[k]} /></span><span className="sc mt-2 block text-[13px] text-oro-claro">{l}</span></div>
           </div>
         ))}
       </motion.div>
-      <p className="sc mt-11 text-[15px] text-olivo">¡Nos vemos en el gran día!</p>
-      <button type="button" onClick={() => ir('sobre')} className="sc mt-6 min-h-11 cursor-pointer text-[14px] text-vino underline underline-offset-4">← Volver al sobre</button>
+      <p className="sc mt-11 text-[15px] text-[#EDE4CC]">¡Nos vemos en el gran día!</p>
+      <button type="button" onClick={() => ir('sobre')} className="sc mt-6 min-h-11 cursor-pointer text-[14px] text-oro-claro underline underline-offset-4">← Volver al sobre</button>
     </section>
   );
 }
