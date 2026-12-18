@@ -14,7 +14,8 @@ export const fechaLarga = ok
 export const horaTexto = (() => {
   if (!ok) return '[Hora]';
   const h = FECHA.getHours(), m = FECHA.getMinutes();
-  return `A las ${((h + 11) % 12) + 1}:${dos(m)} ${h < 12 ? 'a. m.' : 'p. m.'}`;
+  const h12 = ((h + 11) % 12) + 1;
+  return `${h12 === 1 ? 'A la' : 'A las'} ${h12}:${dos(m)} ${h < 12 ? 'a. m.' : 'p. m.'}`;
 })();
 
 /* medida en "unidades de mesa": el diseño se trazó a 600 px de ancho */
