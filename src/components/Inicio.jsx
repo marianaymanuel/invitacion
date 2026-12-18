@@ -94,20 +94,23 @@ function Hero({ yaVisto }) {
         <span className="sc text-[calc(var(--u)*26)] tracking-[.12em] text-[#F1E2B8]">24.04.27</span>
       </motion.div>
       {/* ramo de calas y amaranto bajo el marco */}
-      <motion.img src={ramoCalas} alt="" className="pointer-events-none absolute origin-top"
-        style={{ left: u(444), top: u(300), width: u(150), filter: 'drop-shadow(0 10px 12px rgba(30,20,10,.35))' }}
+      <motion.img src={ramoCalas} alt="" className="pointer-events-none absolute"
+        style={{ left: u(433), top: u(289), width: u(172), transformOrigin: '50% 4%', backfaceVisibility: 'hidden', willChange: 'transform' }}
         initial={ini({ opacity: 0, y: -20, rotate: -14 })} animate={{ opacity: 1, y: 0, rotate: [-6, -4, -6] }}
         transition={{ opacity: { delay: d(2.4), duration: 0.8 }, y: { delay: d(2.4), duration: 1, ease: SUAVE }, rotate: { delay: 3.6, duration: 6, repeat: Infinity, ease: 'easeInOut' } }} />
       {/* sello que cae con un pequeño rebote */}
       <motion.img src={A.sello} alt="" className="absolute" style={{ left: u(255), top: u(500), width: u(90), height: u(90), filter: 'drop-shadow(0 6px 8px rgba(20,20,8,.4))' }}
         initial={ini({ opacity: 0, y: -46, scale: 1.7 })} animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ delay: d(1.95), type: 'spring', stiffness: 320, damping: 14 }} />
-      {/* amaranto que se desenrolla y luego se mece */}
-      <motion.img src={A.amaranto} alt="" className="pointer-events-none absolute origin-top"
-        style={{ left: u(-4), top: u(252), width: u(112), height: u(466), filter: 'drop-shadow(0 10px 12px rgba(30,30,10,.3))' }}
+      {/* amaranto que se desenrolla y luego se mece (el recorte va en el contenedor y se quita al terminar, para que no parpadee) */}
+      <motion.div className="pointer-events-none absolute" style={{ left: u(-19), top: u(237), width: u(142), height: u(496) }}
         initial={ini({ clipPath: 'inset(0 0 100% 0)', y: -18 })}
-        animate={{ clipPath: 'inset(0 0 0% 0)', y: 0, rotate: [0, 1.8, 0] }}
-        transition={{ clipPath: { delay: d(2.1), duration: 1.3, ease: [0.25, 0.6, 0.2, 1] }, y: { delay: d(2.1), duration: 1.3 }, rotate: { delay: 3.4, duration: 6, repeat: Infinity, ease: 'easeInOut' } }} />
+        animate={{ clipPath: 'inset(0 0 0% 0)', y: 0, transitionEnd: { clipPath: 'none' } }}
+        transition={{ delay: d(2.1), duration: 1.3, ease: [0.25, 0.6, 0.2, 1] }}>
+        <motion.img src={A.amaranto} alt="" className="block size-full"
+          style={{ transformOrigin: '50% 3%', backfaceVisibility: 'hidden', willChange: 'transform' }}
+          animate={{ rotate: [0, 1.4, 0] }} transition={{ delay: 3.4, duration: 6, repeat: Infinity, ease: 'easeInOut' }} />
+      </motion.div>
     </section>
   );
 }
@@ -273,8 +276,8 @@ function Fotos() {
   return (
     <section aria-label="Fotos de Mariana y Manuel" className="relative mx-auto mt-[clamp(30px,8vw,70px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 660', '--u': 'calc(100cqw / 600)' }}>
       <FotoCollage f={FOTOS.beso} x={20} y={60} w={300} rot={-3} hilo delay={0.05} z={2} />
-      <motion.div className="absolute flex flex-col items-center justify-center papel-olivo fibras text-center"
-        style={{ left: u(380), top: u(0), width: u(205), height: u(150), zIndex: 3, boxShadow: '0 10px 20px rgba(30,30,10,.25)' }}
+      <motion.div className="etiqueta-olivo flex flex-col items-center justify-center text-center"
+        style={{ left: u(380), top: u(0), width: u(205), height: u(150), zIndex: 3, }}
         initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.25, duration: 0.9, ease: SUAVE }}>
         <p className="sc m-0 text-[calc(var(--u)*22)] tracking-[.14em] text-[#F3EAD2]">{dia}</p>
         <p className="sc m-0 mt-[calc(var(--u)*6)] text-[calc(var(--u)*21)] tracking-[.06em] text-[#F3EAD2]">{fechaTexto}</p>

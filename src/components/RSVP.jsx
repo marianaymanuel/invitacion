@@ -45,7 +45,7 @@ function Collage() {
   const dia = isNaN(FECHA) ? '' : DIAS[FECHA.getDay()];
   return (
     <div className="relative mx-auto mb-14 w-full max-w-[600px] [container-type:inline-size]" style={{ aspectRatio: '600 / 760' }} aria-hidden="true">
-      <motion.div className="absolute flex flex-col items-center justify-center papel-olivo fibras text-center" style={{ left: u(300), top: u(0), width: u(290), height: u(190), boxShadow: '0 10px 20px rgba(30,30,10,.25)' }}
+      <motion.div className="etiqueta-olivo flex flex-col items-center justify-center text-center" style={{ left: u(300), top: u(0), width: u(290), height: u(190), }}
         initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.9, ease: SUAVE }}>
         <p className="sc m-0 text-[calc(100cqw*26/600)] tracking-[.14em] text-[#F3EAD2]">{dia}</p>
         <p className="sc m-0 mt-[calc(100cqw*6/600)] text-[calc(100cqw*30/600)] tracking-[.08em] text-[#F3EAD2]">{fechaTexto}</p>

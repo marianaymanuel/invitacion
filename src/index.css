@@ -57,6 +57,32 @@
   background-size: 380px 380px, cover;
   background-blend-mode: soft-light, normal;
 }
+/* etiqueta de cartulina verde olivo: grano, luz de arriba, canto claro y filete dorado */
+@utility etiqueta-olivo {
+  position: absolute;
+  background-color: #4E4C31;
+  background-image:
+    radial-gradient(130% 90% at 35% 0%, rgba(255,248,220,.16), transparent 58%),
+    radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(18,18,6,.38)),
+    url("./assets/grano-papel.webp"),
+    var(--img-olivo);
+  background-size: 100% 100%, 100% 100%, 300px 300px, cover;
+  background-blend-mode: normal, normal, soft-light, normal;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,250,225,.22),
+    inset 0 0 0 1px rgba(255,245,215,.07),
+    0 1px 1px rgba(20,20,8,.35),
+    0 10px 22px rgba(30,30,10,.28);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(220,192,126,.55);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+}
 /* papel marfil con grano fino */
 @utility papel {
   background-color: var(--color-papel);
