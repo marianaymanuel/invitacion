@@ -272,8 +272,6 @@ function Fotos() {
         <p className="sc m-0 mt-[calc(var(--u)*6)] text-[calc(var(--u)*21)] tracking-[.06em] text-[#F3EAD2]">{fechaTexto}</p>
       </motion.div>
       <FotoCollage f={FOTOS.anillo} x={300} y={190} w={280} rot={3} delay={0.15} z={3} />
-      <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute" style={{ left: u(240), top: u(150), width: u(120), zIndex: 4, filter: 'drop-shadow(0 8px 10px rgba(40,30,15,.25))' }}
-        initial={{ opacity: 0, scale: 0.7, rotate: -20 }} whileInView={{ opacity: 1, scale: 1, rotate: -8 }} viewport={{ once: true }} transition={{ delay: 0.6, type: 'spring', stiffness: 120, damping: 12 }} />
     </section>
   );
 }
