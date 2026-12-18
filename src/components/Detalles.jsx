@@ -35,7 +35,7 @@ function Tarjeta({ rot = 0, delay = 0, children, className = '' }) {
   );
 }
 
-const TELAS = [['#45432B', 'Verde olivo'], ['#5A2A2B', 'Vino'], ['#1F2A44', 'Azul marino'], ['#FFFFFF', 'Blanco'], ['#E2B8B4', 'Palo rosa'], ['#D8CBB3', 'Arena']];
+const TELAS = [['#45432B', 'Verde olivo'], ['#5A2A2B', 'Vino'], ['#1F2A44', 'Azul marino'], ['#FFFFFF', 'Blanco'], ['#E2B8B4', 'Palo rosa'], ['#D8CBB3', 'Arena'], ['#8C8C8A', 'Gris']];
 const DENTADO = (() => {
   const n = 7, a = 4.5, p = [];
   for (let i = 0; i <= n; i++) { p.push(`${(100 * i / n).toFixed(1)}% 0`); if (i < n) p.push(`${(100 * (i + 0.5) / n).toFixed(1)}% ${a}%`); }
@@ -131,7 +131,7 @@ export default function Detalles() {
         <Titulo>Código de vestimenta</Titulo>
         <Revela className="mx-auto max-w-[680px] text-center">
           <p className="sc mt-6 text-[18px] text-vino">[Formal]</p>
-          <p className="mt-3 text-[19px] leading-[1.55] text-tinta-suave">Agradecemos omitir por completo las prendas de los siguientes colores:</p>
+          <p className="mt-3 text-[19px] leading-[1.55] text-tinta-suave">Agradecemos <strong className="font-semibold text-tinta">omitir</strong> por completo las prendas de los siguientes colores:</p>
         </Revela>
         <div className="mt-8 flex flex-wrap justify-center gap-[clamp(10px,3vw,24px)]">
           {TELAS.map(([c, n], i) => (
