@@ -12,6 +12,10 @@ export const FOTOS = {
   fecha: { n: 'pastel-fecha', r: '2 / 3', alt: 'Pastel con la fecha 04.24.27 junto a los zapatos de novia' },
   risa: { n: 'pastel-risa', r: '3 / 2', alt: 'Mariana y Manuel riendo con el pastel' },
   carro: { n: 'carro', r: '2 / 3', alt: 'Manuel le besa la mano a Mariana junto a un carro antiguo' },
+  beso: { n: 'beso', r: '2 / 3', alt: 'Manuel besa a Mariana asomada por la ventana del carro' },
+  anillo: { n: 'anillo', r: '2 / 3', alt: 'Mariana muestra su anillo de compromiso' },
+  cara: { n: 'cara', r: '2 / 3', alt: 'Manuel toma la cara de Mariana junto al carro' },
+  baile: { n: 'baile', r: '2 / 3', alt: 'Mariana y Manuel bailando en el camino del bosque' },
   mano: { n: 'pastel-mano', r: '3 / 2', alt: 'Mariana y Manuel probando el pastel' },
 };
 

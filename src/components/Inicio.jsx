@@ -243,19 +243,17 @@ function FotoCollage({ f, x, y, w, rot, delay = 0, hilo, z = 1, pos }) {
 function Fotos() {
   const dia = isNaN(FECHA) ? '' : ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][FECHA.getDay()];
   return (
-    <section aria-label="Fotos de Mariana y Manuel" className="relative mx-auto mt-[clamp(30px,8vw,70px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1130', '--u': 'calc(100cqw / 600)' }}>
-      <FotoCollage f={FOTOS.nariz} x={20} y={70} w={400} rot={-3} hilo delay={0.05} z={2} />
+    <section aria-label="Fotos de Mariana y Manuel" className="relative mx-auto mt-[clamp(30px,8vw,70px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 660', '--u': 'calc(100cqw / 600)' }}>
+      <FotoCollage f={FOTOS.beso} x={20} y={60} w={300} rot={-3} hilo delay={0.05} z={2} />
       <motion.div className="absolute flex flex-col items-center justify-center papel-olivo fibras text-center"
         style={{ left: u(380), top: u(0), width: u(205), height: u(150), zIndex: 3, boxShadow: '0 10px 20px rgba(30,30,10,.25)' }}
         initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.25, duration: 0.9, ease: SUAVE }}>
         <p className="sc m-0 text-[calc(var(--u)*22)] tracking-[.14em] text-[#F3EAD2]">{dia}</p>
         <p className="sc m-0 mt-[calc(var(--u)*6)] text-[calc(var(--u)*21)] tracking-[.06em] text-[#F3EAD2]">{fechaTexto}</p>
       </motion.div>
-      <FotoCollage f={FOTOS.fecha} x={300} y={300} w={280} rot={3} delay={0.15} z={3} />
-      <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute" style={{ left: u(250), top: u(255), width: u(120), zIndex: 4, filter: 'drop-shadow(0 8px 10px rgba(40,30,15,.25))' }}
+      <FotoCollage f={FOTOS.anillo} x={300} y={190} w={280} rot={3} delay={0.15} z={3} />
+      <motion.img src={A.ramoBlanco} alt="" className="pointer-events-none absolute" style={{ left: u(240), top: u(150), width: u(120), zIndex: 4, filter: 'drop-shadow(0 8px 10px rgba(40,30,15,.25))' }}
         initial={{ opacity: 0, scale: 0.7, rotate: -20 }} whileInView={{ opacity: 1, scale: 1, rotate: -8 }} viewport={{ once: true }} transition={{ delay: 0.6, type: 'spring', stiffness: 120, damping: 12 }} />
-      <FotoCollage f={FOTOS.risa} x={14} y={430} w={330} rot={2.5} delay={0.1} z={2} />
-      <FotoCollage f={FOTOS.mano} x={60} y={760} w={420} rot={-2} delay={0.1} z={2} />
     </section>
   );
 }
@@ -272,7 +270,7 @@ function Mesa() {
     setTimeout(() => volar(clave, el, destino), reduceMovimiento() ? 0 : 260);
   };
   return (
-    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1200', '--u': 'calc(100cqw / 600)' }}>
+    <section ref={ref} aria-label="Secciones de la invitación" className="relative mx-auto mt-[clamp(26px,7vw,64px)] w-full max-w-[680px] [container-type:inline-size]" style={{ aspectRatio: '600 / 1780', '--u': 'calc(100cqw / 600)' }}>
       {/* ---- canción + detalles + fotos (collage) ---- */}
       <Disco progreso={p} />
       <Pieza x={262} y={60} w={332} h={376} rot={4} z={16} capa={4} retraso={0.15} progreso={p} className="hover:!z-[9] active:!z-[9]" data-pieza>
@@ -292,14 +290,18 @@ function Mesa() {
         <SobreRSVPConector />
       </Pieza>
 
+      {/* ---- fotos entre secciones ---- */}
+      <FotoCollage f={FOTOS.cara} x={20} y={720} w={290} rot={-3} delay={0.05} z={8} />
+      <FotoCollage f={FOTOS.baile} x={300} y={800} w={280} rot={3} delay={0.15} z={9} hilo />
+
       {/* ---- nuestra historia ---- */}
-      <Pieza x={0} y={870} w={340} h={254} rot={-3} z={13} capa={2} retraso={0.1} progreso={p}>
+      <Pieza x={0} y={1450} w={340} h={254} rot={-3} z={13} capa={2} retraso={0.1} progreso={p}>
         <div className="relative size-full luz">
           <img src={src(FOTOS.carro.n, 800)} srcSet={srcSet(FOTOS.carro.n)} sizes="50vw" alt="" loading="lazy" className="absolute rounded-[50%] object-cover" style={{ left: '12.6%', right: '12.4%', top: '14%', bottom: '14.6%', width: '75%', height: '71.4%', objectPosition: '48% 66%' }} />
           <img src={A.marco} alt="" className="absolute inset-0 size-full" />
         </div>
       </Pieza>
-      <Pieza x={300} y={740} w={284} h={390} rot={3} z={11} capa={3} progreso={p} data-pieza>
+      <Pieza x={300} y={1320} w={284} h={390} rot={3} z={11} capa={3} progreso={p} data-pieza>
         <Tarjeta onTap={vuela('hist', 'historia')} label="Leer nuestra historia" rot={3}>
           <div className="papel borde-mano absolute inset-0 rounded-t-[50%_36%] rounded-b-[10px]" style={{ borderRadius: `${u(142)} ${u(142)} ${u(10)} ${u(10)}` }} />
           <div className="marco-foil absolute" style={{ inset: u(10), borderRadius: `${u(132)} ${u(132)} ${u(6)} ${u(6)}` }} />
@@ -310,7 +312,7 @@ function Mesa() {
           </div>
         </Tarjeta>
       </Pieza>
-      <Pieza x={258} y={704} w={142} h={256} rot={12} z={19} capa={4} retraso={0.35} progreso={p} className="pointer-events-none">
+      <Pieza x={258} y={1284} w={142} h={256} rot={12} z={19} capa={4} retraso={0.35} progreso={p} className="pointer-events-none">
         <img src={A.ramoMorado} alt="" className="block size-full" style={{ filter: 'drop-shadow(0 10px 12px rgba(40,20,20,.28))' }} />
       </Pieza>
 
