@@ -10,6 +10,7 @@ import bn600 from '../assets/galeria/bn-600.webp';
 import bn1100 from '../assets/galeria/bn-1100.webp';
 import vol900 from '../assets/galeria/volante-900.webp';
 import vol1600 from '../assets/galeria/volante-1600.webp';
+import ramoCalas from '../assets/ramo-calas.webp';
 
 /* foto real en alta definición; al tocarla se ve a pantalla completa */
 function FotoHD({ f, sizes = '45vw', className = '', style }) {
@@ -86,10 +87,15 @@ function Hero({ yaVisto }) {
         </svg>
       </motion.div>
       {/* etiqueta vino con la fecha */}
-      <motion.div className="absolute flex items-center justify-center papel-vino fibras" style={{ left: u(392), top: u(470), width: u(178), height: u(64), rotate: -3, borderRadius: u(6), boxShadow: '0 6px 12px rgba(25,6,6,.4), inset 0 0 0 1px rgba(220,192,126,.45)' }}
+      <motion.div className="absolute flex items-center justify-center papel-vino fibras" style={{ left: u(330), top: u(560), width: u(170), height: u(60), rotate: -3, borderRadius: u(6), boxShadow: '0 6px 12px rgba(25,6,6,.4), inset 0 0 0 1px rgba(220,192,126,.45)' }}
         initial={ini({ opacity: 0, x: 30 })} animate={{ opacity: 1, x: 0 }} transition={{ delay: d(2.3), duration: 0.8, ease: SUAVE }}>
         <span className="sc text-[calc(var(--u)*26)] tracking-[.12em] text-[#F1E2B8]">24.04.27</span>
       </motion.div>
+      {/* ramo de calas y amaranto bajo el marco */}
+      <motion.img src={ramoCalas} alt="" className="pointer-events-none absolute origin-top"
+        style={{ left: u(444), top: u(300), width: u(150), filter: 'drop-shadow(0 10px 12px rgba(30,20,10,.35))' }}
+        initial={ini({ opacity: 0, y: -20, rotate: -14 })} animate={{ opacity: 1, y: 0, rotate: [-6, -4, -6] }}
+        transition={{ opacity: { delay: d(2.4), duration: 0.8 }, y: { delay: d(2.4), duration: 1, ease: SUAVE }, rotate: { delay: 3.6, duration: 6, repeat: Infinity, ease: 'easeInOut' } }} />
       {/* sello que cae con un pequeño rebote */}
       <motion.img src={A.sello} alt="" className="absolute" style={{ left: u(255), top: u(500), width: u(90), height: u(90), filter: 'drop-shadow(0 6px 8px rgba(20,20,8,.4))' }}
         initial={ini({ opacity: 0, y: -46, scale: 1.7 })} animate={{ opacity: 1, y: 0, scale: 1 }}
