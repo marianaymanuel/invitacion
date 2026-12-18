@@ -48,6 +48,7 @@ function Hero({ yaVisto }) {
         style={{ left: 0, top: u(268), width: u(600), height: u(380), boxShadow: '1px 2px 2px rgba(40,20,15,.35),10px 22px 34px rgba(40,20,15,.3)' }}
         initial={ini({ opacity: 0, y: 46 })} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: SUAVE }}>
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 34%,transparent 60%)' }} />
+        <div className="absolute inset-0" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,225,210,.08), inset 0 -18px 30px rgba(20,4,4,.25)' }} />
       </motion.div>
       {/* la invitación sale del sobre */}
       <motion.div className="absolute [container-type:inline-size]" style={{ left: u(78), top: u(150), width: u(370), height: u(460), rotate: -4 }}
@@ -80,6 +81,7 @@ function Hero({ yaVisto }) {
       <motion.div className="absolute" style={{ left: 0, top: u(430), width: u(600), height: u(218), filter: 'drop-shadow(0 -5px 7px rgba(25,6,6,.38))' }}
         initial={ini({ opacity: 0, y: 46 })} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: SUAVE }}>
         <div className="absolute inset-0 papel-vino fibras brightness-110" style={{ clipPath: 'polygon(0 0,50% 45%,100% 0,100% 100%,0 100%)' }} />
+        <div className="absolute inset-0" style={{ clipPath: 'polygon(0 0,50% 45%,100% 0,100% 100%,0 100%)', background: 'radial-gradient(90% 120% at 50% 0%, rgba(255,235,220,.10), transparent 55%), linear-gradient(180deg, transparent 55%, rgba(20,4,4,.22))' }} />
         <svg viewBox="0 0 600 218" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
           <path d="M0 0 L300 98 L600 0" stroke="#F0D2C8" strokeOpacity=".28" strokeWidth="1.5" fill="none" />
           <path d="M0 2 L300 100 L600 2" stroke="#1E0808" strokeOpacity=".45" strokeWidth="1.5" fill="none" />

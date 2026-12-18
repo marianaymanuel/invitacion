@@ -41,20 +41,21 @@
 
 /* papel de lino (fibras) para sobres */
 @utility fibras {
+  /* papel de algodón real: nubes suaves, grano fino y fibras cortas (textura sin costuras) */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014 .55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
-    var(--img-marfil);
-  background-size: auto, cover;
-  background-blend-mode: multiply, multiply;
+    radial-gradient(120% 90% at 30% 20%, rgba(255,240,225,.10), transparent 60%),
+    url("./assets/grano-papel.webp");
+  background-size: 100% 100%, 380px 380px;
+  background-blend-mode: soft-light, soft-light;
 }
 @utility papel-vino { background-color: #63292C; }
 @utility papel-olivo {
   background-color: var(--color-olivo);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014 .55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .45 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("./assets/grano-papel.webp"),
     var(--img-olivo);
-  background-size: auto, cover;
-  background-blend-mode: multiply, normal;
+  background-size: 380px 380px, cover;
+  background-blend-mode: soft-light, normal;
 }
 /* papel marfil con grano fino */
 @utility papel {
