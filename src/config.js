@@ -3,7 +3,7 @@ const BASE = {
   novia: 'Mariana',
   novio: 'Manuel',
   fecha: '2027-04-24T13:30:00-06:00',
-  whatsapp: '',
+  whatsapp: '50671307873',
   fechaLimite: '20 de febrero de 2027',
   lugarCorto: 'Cartago',
   ceremonia: {

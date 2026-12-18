@@ -10,7 +10,7 @@ window.MM_CONFIG = {
   fecha: '2027-04-24T13:30:00-06:00',
 
   // WhatsApp que recibe las confirmaciones (con código de país, sin + ni espacios)
-  whatsapp: '',
+  whatsapp: '50671307873',
 
   // Fecha límite para confirmar (texto libre)
   fechaLimite: '20 de febrero de 2027',
